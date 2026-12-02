@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For Icons -->
+</head>
+<body>
+
+<!-- Header Section with Admin Name -->
+<div class="header">
+    <div class="user-info">
+        <i class="fas fa-user"></i>
+        <span>Hello, Admin</span>
+    </div>
+</div>
+
+<!-- Navbar Section -->
+<div class="navbar">
+    <img src="SwiftEnrollLogo.png" alt="Logo" class="logo">
+    <a href="adminportal.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="adminStudent.html"><i class="fas fa-user-graduate"></i> Student Management</a>
+    <a href="adminCourses.php"><i class="fas fa-book"></i> Course</a>
+    <a href="adminFinancial.html"><i class="fas fa-wallet"></i> Financial</a>
+   
+    <div class="logout">
+        <!-- Add onclick event to trigger logout confirmation -->
+        <a href="javascript:void(0);" onclick="confirmLogout();"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="text-center mt-5">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <p class="card-title">Admin Portal</p>
+            <p class="card-subtitle">Your dashboard overview is here.</p>
+        </div>
+       
+        <!-- Dashboard Stats Cards -->
+        <div class="dashboard-row mt-5">
+            <!-- Total Students Card -->
+            <div class="card-custom yellow-bg text-center">
+                <div class="card-icon">
+                    <i class="fas fa-users fa-3x"></i>
+                </div>
+                <p class="card-title mt-3">Total Students</p>
+                <p class="card-value" id="total-students">1,234</p> <!-- Static value, can be updated dynamically -->
+            </div>
+
+            <!-- Total Courses Card -->
+            <div class="card-custom dark-blue-bg text-center">
+                <div class="card-icon">
+                    <i class="fas fa-book fa-3x"></i>
+                </div>
+                <p class="card-title mt-3">Total Courses</p>
+                <p class="card-value" id="total-courses">56</p> <!-- This will be dynamically updated -->
+            </div>
+
+            <!-- Total Sections Card -->
+            <div class="card-custom total-sections-card text-center">
+                <div class="card-icon">
+                    <i class="fas fa-layer-group fa-3x"></i>
+                </div>
+                <p class="card-title mt-3">Total Sections</p>
+                <p class="card-value" id="total-sections">12</p> <!-- This will be dynamically updated -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Link to external JS file -->
+<script src="admin.js"></script>
+
+<script>
+// Fetch Total Courses and Total Sections from the backend and update the cards dynamically
+function fetchDashboardStats() {
+    fetch('get_dashboard_stats.php')  // Assuming this script will return the total courses and sections
+        .then(response => response.json())
+        .then(data => {
+            // Update Total Courses
+            const totalCoursesElement = document.getElementById('total-courses');
+            totalCoursesElement.textContent = data.total_courses;  // Set the value to the fetched total courses
+
+            // Update Total Sections
+            const totalSectionsElement = document.getElementById('total-sections');
+            totalSectionsElement.textContent = data.total_sections;  // Set the value to the fetched total sections
+        })
+        .catch(error => console.error('Error fetching dashboard stats:', error));
+}
+
+// Call the function when the page loads
+window.onload = function() {
+    fetchDashboardStats();
+};
+</script>
+
+</body>
+</html>

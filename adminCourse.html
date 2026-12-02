@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management</title>
+    <link rel="stylesheet" href="adminCourses.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- For Icons -->
+</head>
+<body>
+
+<!-- Header Section with User Name -->
+<div class="header">
+    <div class="user-info">
+        <i class="fas fa-user"></i>
+        <span>Hello, Admin</span>
+    </div>
+</div>
+
+<!-- Navbar Section -->
+<div class="navbar">
+    <img src="SwiftEnrollLogo.png" alt="Logo" class="logo">
+    <a href="adminportal.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="adminStudent.html"><i class="fas fa-user-graduate"></i> Student Management</a>
+    <a href="adminCourse.html"><i class="fas fa-book"></i> Course</a>
+    <a href="adminFinancial.html"><i class="fas fa-wallet"></i> Financial</a>
+    <div class="logout">
+        <a href="javascript:void(0);" onclick="confirmLogout();"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="container">
+        <!-- Course Management Section -->
+        <h2>Course Management</h2>
+
+        <!-- Search Bar for Courses -->
+        <div class="search-container">
+            <input type="text" id="course-search" placeholder="Search courses..." onkeyup="searchCourses()">
+        </div>
+
+        <!-- Course List -->
+        <div class="section">
+            <h3>Course List</h3>
+            <table class="table">
+                <thead>
+                    <tr class="dark-blue-bg text-white">
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Section</th>
+                        <th>Instructor</th>
+                        <th>Credits</th>
+                        <th>Schedule</th>
+                        <th>Student Limit</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="course-list">
+                    <tr>
+                        <td>CS101</td>
+                        <td>Introduction to Programming</td>
+                        <td>A</td>
+                        <td>Dr. Smith</td>
+                        <td>3</td>
+                        <td>Mon-Wed 10:00 AM - 12:00 PM</td>
+                        <td>40</td>
+                        <td>
+                            <div class="button-group">
+                                <button>Edit</button>
+                                <button>Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>MA102</td>
+                        <td>Mathematics for Engineers</td>
+                        <td>B</td>
+                        <td>Prof. Johnson</td>
+                        <td>4</td>
+                        <td>Tue-Thurs 9:00 AM - 11:00 AM</td>
+                        <td>50</td>
+                        <td>
+                            <div class="button-group">
+                                <button>Edit</button>
+                                <button>Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- More rows can be added here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Add/Edit Course Form -->
+        <div class="section">
+            <h3>Add/Edit Course</h3>
+            <form class="course-form">
+                <label for="course-code">Course Code:</label>
+                <input type="text" id="course-code" placeholder="Enter course code" required>
+
+                <label for="course-name">Course Name:</label>
+                <input type="text" id="course-name" placeholder="Enter course name" required>
+
+                <label for="section">Section:</label>
+                <input type="text" id="section" placeholder="Enter course section" required>
+
+                <label for="credits">Credits:</label>
+                <input type="number" id="credits" placeholder="Enter number of credits" required>
+
+                <label for="instructor">Instructor:</label>
+                <input type="text" id="instructor" placeholder="Enter instructor name" required>
+
+                <label for="schedule">Schedule:</label>
+                <input type="text" id="schedule" placeholder="Enter course schedule" required>
+
+                <label for="student-limit">Student Limit:</label>
+                <input type="number" id="student-limit" placeholder="Enter student limit" required>
+
+                <button type="submit">Save Course</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="admin-dashboard.js"></script>
+
+<script>
+// JavaScript function to filter courses
+function searchCourses() {
+    const searchInput = document.getElementById('course-search').value.toLowerCase();
+    const courseList = document.getElementById('course-list');
+    const rows = courseList.getElementsByTagName('tr');
+
+    for (let i = 0; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName('td');
+        let matchFound = false;
+
+        for (let j = 0; j < cells.length - 1; j++) { // Loop through all columns except the last one (Actions)
+            if (cells[j].innerText.toLowerCase().includes(searchInput)) {
+                matchFound = true;
+                break;
+            }
+        }
+
+        // Show or hide the row based on whether a match is found
+        if (matchFound) {
+            rows[i].style.display = '';
+        } else {
+            rows[i].style.display = 'none';
+        }
+    }
+}
+</script>
+
+</body>
+</html>

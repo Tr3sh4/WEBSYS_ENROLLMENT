@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Payment Submitted</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #123584;
+            color: #333;
+            margin: 90px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding: 50px;
+            padding-top: 40px;
+            max-width: 600px;
+            width: 50%;
+            margin: 0px;
+        }
+
+        h1 {
+            color: #123584;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+            margin: 20px 0 10px;
+            font-size: 1.5em;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin: 10px 0 30px;
+            color: #555;
+        }
+
+        .results {
+            margin-top: 20px;
+            font-size: 1em;
+            line-height: 1.6;
+            color: #333;
+            text-align: left;
+        }
+
+        .result-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .strong {
+            font-weight: bold;
+            color: #123584;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 20px 10px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+            font-size: 1em;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="fas fa-check-circle"></i> Payment Successful!</h1>
+        <p>Thank you for your payment. Your transaction has been processed successfully.</p>
+        <p>You will receive a confirmation email shortly.</p>
+        
+        <h2>Your Submission Details:</h2>
+        <div class="results">
+            <div class="result-item">
+                <span class="strong">Full Name:</span> <span id="fullname"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Program:</span> <span id="program"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Semester:</span> <span id="semester"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Year Level:</span> <span id="yearLevel"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Email:</span> <span id="email"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Tuition Fee:</span> <span id="tuitionFee"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Discount Method:</span> <span id="discountMethod"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Discount Applied:</span> <span id="discountApplied"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Tuition After Discount:</span> <span id="tuitionAfterDiscount"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Prelim Payment:</span> <span id="prelimPayment"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Midterm Payment:</span> <span id="midtermPayment"></span>
+            </div>
+            <div class="result-item">
+                <span class="strong">Finals Payment:</span> <span id="finalsPayment"></span>
+            </div>
+        </div>
+        
+        <a href="payment.html" class="btn">Go Back to Payment Form</a>
+        <a href="dashboard.html" class="btn">Return to Dashboard</a>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('fullname').textContent = urlParams.get('fullname') || 'N/A';
+        document.getElementById('program').textContent = urlParams.get('program') || 'N/A';
+        document.getElementById('semester').textContent = urlParams.get('semester') || 'N/A';
+        document.getElementById('yearLevel').textContent = urlParams.get('yearLevel') || 'N/A';
+        document.getElementById('email').textContent = urlParams.get('email') || 'N/A';
+        document.getElementById('tuitionFee').textContent = urlParams.get('tuitionFee') || 'N/A';
+        document.getElementById('discountMethod').textContent = urlParams.get('discountMethod') || 'N/A';
+        document.getElementById('discountApplied').textContent = urlParams.get('discountApplied') || 'N/A';
+        document.getElementById('tuitionAfterDiscount').textContent = urlParams.get('tuitionAfterDiscount') || 'N/A';
+        document.getElementById('prelimPayment').textContent = urlParams.get('prelimPayment') || 'N/A';
+        document.getElementById('midtermPayment').textContent = urlParams.get('midtermPayment') || 'N/A';
+        document.getElementById('finalsPayment').textContent = urlParams.get('finalsPayment') || 'N/A';
+    </script>
+</body>
+</html>

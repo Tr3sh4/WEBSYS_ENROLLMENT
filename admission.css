@@ -1,0 +1,368 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+/* navbar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  :root {
+    --primary-color: #123584;
+    --hover-color: #555;
+    --accent-color: #4CAF50;
+    --text-color: white;
+    --hover-text-color: #ffa931;
+  }
+  
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: #1b2449;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-logo {
+    height: 60px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #ffc75f;
+    text-decoration: none;
+  }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: #ffc75f;
+    transition: width 0.3s ease, left 0.3s ease;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+  }
+  
+.login-link {
+  text-decoration: none !important; 
+}
+
+/* Login button styles */
+.login-btn {
+  padding: 12px 24px !important; 
+  font-size: 18px !important; 
+  border: none !important;
+  border-radius: 25px !important; 
+  background-color: #ffc75f !important; 
+  color: #2a2a2a !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2) !important; 
+}
+
+/* Hover effect */
+.login-btn:hover {
+  background-color: #ffa931 !important; 
+  transform: translateY(-3px) !important; 
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3) !important; 
+}
+
+.login-btn:active {
+  transform: translateY(1px) !important; 
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+  
+  @media (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .nav-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+  
+    .auth-buttons {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+
+  header {
+    text-align: center;
+    background-color: #123584; 
+    color: white;
+    padding: 40px 20px;
+    border-bottom: 5px solid #fef8e4; 
+  }
+  
+  header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+  }
+  
+  header p {
+    font-size: 1.25rem;
+    margin-top: 10px;
+  }
+
+/* footer */
+
+footer {
+    background-color: #1b2449;
+    color: #ffffff;
+    padding: 40px 20px;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .footer-logo img {
+    width: 200px;
+    margin-bottom: 10px;
+  }
+  
+  .footer-logo p {
+    max-width: 300px;
+    font-size: 14px;
+    color: #d3d3d3;
+  }
+  
+  .footer-links, .footer-contact, .footer-social {
+    margin-top: 20px;
+  }
+  
+  .footer-links h4, .footer-contact h4, .footer-social h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #ffc75f;
+  }
+  
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-links ul li {
+    margin: 8px 0;
+  }
+  
+  .footer-links ul li a {
+    color: #d3d3d3;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .footer-links ul li a:hover {
+    color: #ffc75f;
+  }
+  
+  .footer-contact p {
+    font-size: 14px;
+    color: #d3d3d3;
+  }
+  
+  .footer-social .social-icons {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .footer-social .social-icons a img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+  }
+  
+  .footer-social .social-icons a img:hover {
+    transform: scale(1.2);
+    filter: brightness(1) invert(0.8);
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    font-size: 14px;
+    color: #d3d3d3;
+    margin-top: 20px;
+  }
+
+  .container {
+    background-color: #ffffff;
+    padding: 80px 20px 30px; 
+    border-radius: 15px;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 60px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+  }
+  
+
+/* Header styling */
+.form-header {
+  text-align: center;
+  font-size: 30px;
+  color: #000000;
+  background-color: #ffbf53;
+  font-weight: bold;
+  margin: 0;
+  padding: 10px 0; 
+  border-radius: 15px 15px 0 0;
+  width: 100%; 
+  position: absolute; 
+  top: 0;
+  left: 0;
+}
+
+
+.form-step {
+  display: none;
+}
+
+.form-step.active {
+  display: block;
+}
+
+.form-step .form-group-container {
+  display: flex;              
+  gap: 15px;                 
+  margin-bottom: 20px;
+}
+
+.form-group {
+  flex: 1;                    
+}
+
+.form-group label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+
+.form-step {
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+
+.form-step h2 {
+  color: #000c75; 
+  font-size: 28px; 
+  font-weight: bold;
+  font-family: Arial, sans-serif; 
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+
+.btn {
+  padding: 14px 25px; 
+  font-size: 18px; 
+  border: none; 
+  border-radius: 8px; 
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease; 
+}
+
+/* Primary button */
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3; 
+  transform: scale(1.05);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268; 
+  transform: scale(1.05); 
+}
+
+/* Success button */
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #1a6e2e; 
+  transform: scale(1.05); 
+}
+
+
+.text-right {
+  text-align: right;
+}
+
+.mt-5 {
+  margin-top: 60px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  border-radius: 8px;
+}

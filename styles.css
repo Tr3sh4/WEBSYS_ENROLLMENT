@@ -1,0 +1,506 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #123584;
+  --hover-color: #555;
+  --accent-color: #4CAF50;
+  --text-color: white;
+  --hover-text-color: #ffa931;
+}
+
+  /* Navbar styling */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: #1b2449;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Logo styling */
+  .navbar-logo {
+    height: 60px;
+  }
+  
+  /* Centered navigation links */
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .nav-links a {
+    color: #ffffff;
+    text-decoration: none; /* Remove default underline */
+    font-size: 18px;
+    padding: 10px;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #ffc75f;
+    text-decoration: none; /* Ensure no underline on hover */
+  }
+  
+  /* Hover underline effect */
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: #ffc75f;
+    transition: width 0.3s ease, left 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #ffc75f;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+  }
+  
+/* General button styling */
+.auth-buttons button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  background-color: #ffc75f; /* Yellow background */
+  color: #2a2a2a; /* Dark text color */
+  text-align: center;
+  display: inline-block;
+}
+
+/* Ensuring the login button is yellow */
+.login-btn {
+  background-color: #ffc75f !important; /* Yellow background */
+  color: #2a2a2a !important; /* Dark text color */
+}
+
+/* Hover effect */
+.auth-buttons button:hover {
+  background-color: #ffa931; /* Slightly darker yellow when hovered */
+  transform: translateY(-3px); /* Lift effect */
+}
+
+/* Active (clicked) effect */
+.auth-buttons button:active {
+  transform: translateY(1px); /* Slight drop effect when clicked */
+}
+
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .auth-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .auth-buttons button {
+      width: 100%;
+      font-size: 18px;
+      padding: 12px 0;
+  }
+}
+
+#enrollCarousel .carousel-item {
+  height: 100vh;
+}
+
+#enrollCarousel .carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 12%;
+  padding-left: 20px;
+  transform: translateY(-50%);
+  text-align: left;
+  color: #fff;
+  max-width: 40%;
+}
+
+#enrollCarousel h1 {
+  font-size: 4.5rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+#enrollCarousel h2 {
+  font-size: 4rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+#enrollCarousel h3 {
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+#enrollCarousel p {
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-caption .button-group {
+  display: flex;
+  gap: 15px;
+}
+
+.carousel-caption .button-group a {
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.3s ease;
+}
+
+.carousel-caption .button-group a:hover {
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.learn-more-section {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  color: #1b2449;
+}
+
+.learn-more-section h2 {
+  color: #1b2449;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.learn-more-section p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.learn-more-section ul {
+  padding-left: 20px;
+  list-style-type: disc;
+  color: #1b2449;
+}
+
+.learn-more-section ul li {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.learn-more-section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.icon-img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.btn-primary {
+  background-color: #ffc75f;
+  color: #1b2449;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: #e5a54f;
+}
+
+.footer {
+  background-color: #1b2449;
+  color: #ffffff;
+  padding: 40px 20px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo img {
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+.footer-logo p {
+  max-width: 300px;
+  font-size: 14px;
+  color: #d3d3d3;
+}
+
+.footer-links, .footer-contact, .footer-social {
+  margin-top: 20px;
+}
+
+.footer-links h4, .footer-contact h4, .footer-social h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #ffc75f;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #d3d3d3;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #ffc75f;
+}
+
+.footer-contact p {
+  font-size: 14px;
+  color: #d3d3d3;
+}
+
+.footer-social .social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social .social-icons a img {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.footer-social .social-icons a img:hover {
+  transform: scale(1.2);
+  filter: brightness(1) invert(0.8);
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 14px;
+  color: #d3d3d3;
+  margin-top: 20px;
+}
+
+
+/* Consistent paragraph styling */
+.why-choose-swift-enroll p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+/* Consistent list styling */
+.why-choose-swift-enroll ul {
+  list-style-type: disc;
+  margin-left: 1.5rem;
+}
+
+.why-choose-swift-enroll ul li {
+  font-size: 1rem;
+  color: #003366;
+  margin-bottom: 0.5rem;
+}
+
+/* How It Works Section */
+.how-it-works {
+  margin-top: 2.5rem; 
+}
+
+.how-it-works-title {
+  font-size: 2.25rem; 
+  font-weight: bold;
+  margin-bottom: 1.5rem; 
+  color: #003366;
+}
+
+/* Card for How It Works */
+.how-it-works .card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column; 
+  height: 100%; 
+  overflow: hidden; 
+  margin-bottom: 1.5rem; 
+}
+
+/* consistent image size for all cards */
+.how-it-works .card-img-top {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; 
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+/* Card body styling */
+.how-it-works .card-body {
+  padding: 1.25rem; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  height: 180px; 
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* consistent heading and text size */
+.how-it-works .card-body h4 {
+  font-size: 1.5rem; 
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #003366;
+}
+
+.how-it-works .card-body p {
+  font-size: 1rem; 
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 0; 
+}
+
+/* Equal Height for Cards in the "How It Works" Section */
+.how-it-works .row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.how-it-works .col-md-4 {
+  display: flex;
+  flex-direction: column; 
+  margin-bottom: 1.5rem;
+}
+
+/* Fix alignment for Step 2 (Apply) */
+.how-it-works .col-md-4 .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .how-it-works .row {
+      display: block;
+  }
+
+  .how-it-works .col-md-4 {
+      margin-bottom: 1.5rem;
+  }
+
+  .how-it-works .card {
+      box-shadow: none;
+  }
+
+  .how-it-works-title {
+      font-size: 1.75rem;  
+  }
+
+  .how-it-works .card-body h4 {
+      font-size: 1.25rem; 
+  }
+
+  .how-it-works .card-body p {
+      font-size: 1rem; 
+  }
+}
+
+@media (max-width: 576px) {
+  .why-choose-combined h2 {
+      font-size: 1.5rem;  
+  }
+
+  .how-it-works-title {
+      font-size: 1.5rem;  
+  }
+
+  .how-it-works .card-body h4 {
+      font-size: 1.125rem;  
+  }
+
+  .how-it-works .card-body p {
+      font-size: 1rem;  
+  }
+}
+
+/* Card hover effect */
+.how-it-works .card:hover {
+  transform: translateY(-10px); /* Moves the card slightly up */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Adds a stronger shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth animation */
+}
+
+/* Ensures transition starts smooth */
+.how-it-works .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.enroll-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.enroll-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 14px 28px;
+  font-size: 20px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  text-decoration: none !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.auth-buttons button:hover {
+  background-color: #ffa931;
+  transform: translateY(-3px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.enroll-btn:hover {
+  background-color: #218838; /* Darker shade for hover effect */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Adding shadow on hover */
+}

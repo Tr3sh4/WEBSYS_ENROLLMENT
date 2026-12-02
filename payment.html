@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Form</title>
+    <link rel="stylesheet" href="payment.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header Section with User Name -->
+<div class="header">
+    <div class="user-info">
+        <i class="fas fa-user"></i>
+        <span>Hello, Trisha Mae Navarro</span>
+    </div>
+</div>
+
+        <div class="navbar">
+            <img src="SwiftEnrollLogo.png" alt="Logo" class="logo">
+            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="maincourses.html"><i class="fas fa-book-open"></i> Courses</a>
+            <a href="payment.html"><i class="fas fa-credit-card"></i> Payment</a>
+            <a href="profile.html"><i class="fas fa-user-circle"></i> User Profile</a>
+            <div class="logout">
+                <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1>Payment</h1>
+            <p>Complete your payment details below to finalize your enrollment.</p>
+
+            <form id="paymentForm" class="payment-form" method="POST" action="payment.php">
+                <!-- First Form Section -->
+                <div class="form-section active" id="student-info">
+                    <h2>Student Information</h2>
+                    <div class="form-group">
+                        <label for="fullname">Full Name:</label>
+                        <input type="text" id="fullname" name="fullname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="program">Program:</label>
+                        <select id="program" name="program" required>
+                            <option value="">Select Program</option>
+                            <optgroup label="College of Computer Studies">
+                                <option value="Bachelor in Information Technology">Bachelor in Information Technology</option>
+                                <option value="Bachelor in Computer Science">Bachelor in Computer Science</option>
+                            </optgroup>
+                            <optgroup label="College of Engineering and Architecture">
+                                <option value="Bachelor of Science in Mechanical Engineering">Bachelor of Science in Mechanical Engineering</option>
+                                <option value="Bachelor of Science in Architecture">Bachelor of Science in Architecture</option>
+                            </optgroup>
+                            <optgroup label="College of Fine Arts">
+                                <option value="Bachelor of Visual Arts">Bachelor of Visual Arts</option>
+                                <option value="Bachelor of Fine Arts">Bachelor of Fine Arts</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="semester">Semester:</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="1st Semester">1st Semester</option>
+                            <option value="2nd Semester">2nd Semester</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="year-level">Year Level:</label>
+                        <select id="year-level" name="year-level" required>
+                            <option value="">Select Year Level</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <h2>Tuition</h2>
+                    <div class="form-group">
+                        <label for="tuition-fee">Tuition Fee:</label>
+                        <input type="number" id="tuition-fee" name="tuition-fee" required oninput="calculateTuition()">
+                    </div>
+                    <div class="form-group">
+                        <label for="discount-method">Discount Method:</label>
+                        <select id="discount-method" name="discount-method" required onchange="calculateTuition()">
+                            <option value="">Select Discount Method</option>
+                            <option value="Varsity">Varsity</option>
+                            <option value="Alumni">Alumni</option>
+                            <option value="Scholarship">Scholarship</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Discount Applied:</label>
+                        <input type="text" id="discount-applied" name="discount-applied" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Tuition After Discount:</label>
+                        <input type="text" id="tuition-after-discount" name="tuition-after-discount" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prelim Payment:</label>
+                        <input type="text" id="prelim-payment" name="prelim-payment" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Midterm Payment:</label>
+                        <input type="text" id="midterm-payment" name="midterm-payment" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Finals Payment:</label>
+                        <input type="text" id="finals-payment" name="finals-payment" readonly>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="next-button" onclick="showNext()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Second Form Section -->
+                <div class="form-section" id="review-payment">
+                    <h2>Review Your Payment</h2>
+                    <div class="form-group">
+                        <label>Tuition Fee:</label>
+                        <input type="text" id="review-tuition-fee" name="review-tuition-fee" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Discount Applied:</label>
+                        <input type="text" id="review-discount" name="review-discount" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Final Amount Due:</label>
+                        <input type="text" id="review-final-amount" name="review-final-amount" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Prelim Payment:</label>
+                        <input type="text" id="review-prelim-payment" name="review-prelim-payment" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Midterm Payment:</label>
+                        <input type="text" id="review-midterm-payment" name="review-midterm-payment" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Finals Payment:</label>
+                        <input type="text" id="review-finals-payment" name="review-finals-payment" readonly>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="agree-terms" name="agree-terms" required>
+                        <label for="agree-terms">I agree to Terms & Conditions</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="confirm-info" name="confirm-info" required>
+                        <label for="confirm-info">I confirm the Information is correct</label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="back-button" onclick="showPrevious()">Back</button>
+                        <button type="submit" class="next-button">Submit Payment</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    <script>
+        function showNext() {
+            // Get all required inputs in the current section
+            const requiredFields = document.querySelectorAll('#student-info .form-group input[required], #student-info .form-group select[required]');
+            let allFilled = true;
+
+            // Check if all required fields are filled
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    allFilled = false;
+                    field.style.borderColor = 'red'; // Highlight the empty field
+                } else {
+                    field.style.borderColor = ''; // Reset border color if filled
+                }
+            });
+
+            if (!allFilled) {
+                alert("Please fill out all required fields.");
+                return; // Exit the function if not all fields are filled
+            }
+
+            // If all fields are filled, continue
+            document.getElementById('student-info').classList.remove('active');
+            document.getElementById('review-payment').classList.add('active');
+            
+            // Update review fields with the payment information
+            document.getElementById('review-tuition-fee').value = document.getElementById('tuition-after-discount').value;
+            document.getElementById('review-discount').value = document.getElementById('discount-applied').value;
+            const finalAmountDue = document.getElementById('tuition-after-discount').value;
+            document.getElementById('review-final-amount').value = finalAmountDue;
+            document.getElementById('review-prelim-payment').value = document.getElementById('prelim-payment').value;
+            document.getElementById('review-midterm-payment').value = document.getElementById('midterm-payment').value;
+            document.getElementById('review-finals-payment').value = document.getElementById('finals-payment').value; 
+        }
+
+        function showPrevious() {
+            document.getElementById('review-payment').classList.remove('active');
+            document.getElementById('student-info').classList.add('active');
+        }
+
+        function calculateTuition() {
+            const tuitionFee = parseFloat(document.getElementById("tuition-fee").value);
+            const discountMethod = document.getElementById("discount-method").value;
+            let discountApplied = 0;
+
+            // Calculate discount based on selected method
+            if (discountMethod === "Varsity") {
+                discountApplied = tuitionFee * 0.1; // 10% discount
+            } else if (discountMethod === "Alumni") {
+                discountApplied = tuitionFee * 0.15; // 15% discount
+            } else if (discountMethod === "Scholarship") {
+                discountApplied = tuitionFee * 0.2; // 20% discount
+            }
+
+            const tuitionAfterDiscount = tuitionFee - discountApplied;
+            const splitPayment = tuitionAfterDiscount / 3; // Split into three payments
+
+            // Update the output fields
+            document.getElementById("discount-applied").value = discountApplied.toFixed(2);
+            document.getElementById("tuition-after-discount").value = tuitionAfterDiscount.toFixed(2);
+            document.getElementById("prelim-payment").value = splitPayment.toFixed(2);
+            document.getElementById("midterm-payment").value = splitPayment.toFixed(2);
+            document.getElementById("finals-payment").value = splitPayment.toFixed(2); // Correct reference here
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Enroll | Landing Page</title>
+    <link rel="stylesheet" href="courses.css"> 
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+ <!-- Navbar -->
+ <nav class="navbar">
+    <img src="SwiftEnrollLogo.png" alt="Logo" class="navbar-logo">
+    <div class="nav-links">
+        <a href="LandingPage.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="AboutUs.html">About</a>
+        <a href="contactus.html">Contact</a>
+        <a href="Admission.php">Admission</a>
+    </div>
+    <div class="auth-buttons">
+        <a href="GetStarted.html">
+            <button class="login-btn">Log In</button>
+        </a>
+    </div>
+    
+</nav>
+
+<!--Courses-->
+
+    <header>
+        <h1>Programs Offered</h1>
+        <p>Explore our diverse range of programs designed to help you achieve your dreams and succeed in your chosen field.</p>
+    </header>
+
+    <section class="container">
+        <h2>Our Programs</h2>
+        <p>We offer a variety of comprehensive programs designed to help you reach your academic and professional aspirations. Whether you're aiming to specialize in a specific field or explore new career opportunities, we have the right program for you.</p>
+
+        <div class="course-container">
+            <div class="course-card" onclick="showCourseOptions('ComputerStudies')">
+                <img src="https://marvel-b1-cdn.bc0a.com/f00000000290162/images.ctfassets.net/2htm8llflwdx/1LEJIT9KGRC4nwTJ5vuS6H/a912e31c468fd32986f2818816135cc4/OnlineLearning_SouthAsia_Learning_Indoor_GettyImages-1071652068.jpg?fit=thumb" alt="Computer Studies">
+                <h3>College of Computer Studies</h3>
+                <p>Explore the world of technology.</p>
+            </div>
+            <div class="course-card" onclick="showCourseOptions('Engineering')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLaMYv6Po-EFYUvvX2BkbcG_WJql7v4iGHrE-9O0B54B9CP2U0G0YNnro&s=10" alt="Engineering">
+                <h3>College of Engineering and Architecture</h3>
+                <p>Build the future with innovative designs.</p>
+            </div>
+            <div class="course-card" onclick="showCourseOptions('FineArts')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJVYO8s7ke52DNPPpNtBTtFtywr8I3Hp2sjg&usqp=CAU" alt="Fine Arts">
+                <h3>College of Fine Arts</h3>
+                <p>Unleash your creativity.</p>
+            </div>
+            <div class="course-card" onclick="showCourseOptions('Business')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxNTTSvZ8KWx6oQmnhrcYz4j5hmzi5HLNEfg&usqp=CAU" alt="Business">
+                <h3>College of Business Administration</h3>
+                <p>Empower your entrepreneurial spirit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="course-form-container" class="hidden">
+    <div class="form-container">
+        <h3 id="course-title"></h3>
+        <p id="course-description"></p>
+        <form id="course-form">
+        </form>
+
+        <div id="curriculum-section" class="hidden">
+            <h4>Curriculum:</h4>
+            <div id="curriculum-list" class="curriculum">
+                <!-- Curriculum subjects will be shown here -->
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-secondary" onclick="goBack()">Back</button>
+            <button class="btn btn-primary" onclick="showCurriculum()">Next</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="SwiftEnrollLogo.png" alt="Swift Enroll Logo">
+            <p>Your Swift Path to Education, Begins Here!<br>Make your enrollment process fast, simple, and efficient.</p>
+        </div>
+        <div class="footer-links">
+            <h4>MENU</h4>
+            <ul>
+                <li><a href="LandingPage.html">Home</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>CONTACT US</h4>
+            <p>Email: info@swiftenroll.com</p>
+            <p>Phone: +1 (123) 456-7890</p>
+            <p>Address: 123 Swift Street, Learning City, Education State</p>
+        </div>
+        <div class="footer-social">
+            <h4>FOLLOW US</h4>
+            <div class="social-icons">
+                <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
+                <a href="#"><img src="twitter-icon.png" alt="Twitter"></a>
+                <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2024 Swift Enroll. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
